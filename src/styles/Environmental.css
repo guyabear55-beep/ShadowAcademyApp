@@ -1,0 +1,912 @@
+/* src/styles/Environmental.css */
+
+.page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(180deg, #11002a 0%, #2b1010 100%);
+  color: #d8ccbc;
+}
+
+.headerCard {
+  background: rgba(40, 20, 49, 0.596);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.statBox {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.statValue {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-top: 0.25rem;
+}
+
+.sectionCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-right: 64px;
+}
+
+.formLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.leftColumn {
+  display: grid;
+  gap: 1rem;
+}
+
+.rightColumn {
+  display: grid;
+  gap: 1rem;
+}
+
+.sectionTitle {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filterRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.input {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+}
+
+.textarea {
+  min-height: 110px;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+  resize: vertical;
+}
+
+.primaryButton {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background: #b33939;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.resetButton {
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background: #5c2a2a;
+  color: white;
+  cursor: pointer;
+}
+
+.addTaskFloating {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+}
+
+.floatingButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #b33939;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.completedBadge {
+  background: #2d6a4f;
+}
+
+.inProgressBadge {
+  background: #9c6644;
+}
+
+.notStartedBadge {
+  background: #6c757d;
+}
+
+.boardSection {
+  margin-top: 1.5rem;
+}
+
+.groupByControl {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(40, 20, 49, 0.596);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.groupByLabel {
+  font-weight: bold;
+  color: #f3cdaa;
+}
+
+.groupByButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.groupByButton {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecec;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.groupByButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.groupByButton.active {
+  background: #b33939;
+  border: none;
+}
+
+.groupedBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.groupSection {
+  background: rgba(40, 20, 49, 0.596);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1rem;
+  min-height: 200px;
+}
+
+.groupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.groupCount {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.roomScrollerWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.roomScroller {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 0.25rem;
+}
+
+.scrollArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.roomTab {
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(234, 32, 32, 0.12);
+  background: rgba(40, 20, 49, 0.596);
+  color: #f5ecec;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.activeRoomTab {
+  background: #2701408b;
+  border: none;
+  font-weight: bold;
+}
+
+.singleRoomBoard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1rem;
+  min-height: 320px;
+}
+
+.boardColumnHeader {
+  margin-bottom: 0.75rem;
+}
+
+.boardColumnTitle {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.boardTaskList {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.boardTaskCard {
+  min-width: 220px;
+  max-width: 220px;
+  background: rgba(163, 123, 182, 0.596);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 0.85rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.boardTaskCard.status-green {
+  background: rgba(25, 120, 85, 0.436);
+  border-color: rgba(4, 64, 42, 0.4);
+}
+
+.boardTaskCard.status-yellow {
+  background: rgba(245, 159, 11, 0.409);
+  border-color: rgba(89, 57, 2, 0.35);
+}
+
+.boardTaskCard.status-red {
+  background: rgba(132, 6, 29, 0.366);
+  border-color: rgba(88, 13, 13, 0.625);
+}
+
+.taskIconContainer {
+  margin-bottom: 0.5rem;
+}
+
+.taskIcon {
+  font-size: 2rem;
+  display: block;
+}
+
+.taskTitleContainer {
+  margin-bottom: 0.5rem;
+}
+
+.boardTaskTitle {
+  font-weight: bold;
+  line-height: 1.3;
+  font-size: 0.9rem;
+  display: block;
+}
+
+.boardTaskMeta {
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-bottom: 0.75rem;
+}
+
+.boardTaskButtons {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.statusButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5ecec;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.statusButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.statusButton:disabled,
+.actionButton:disabled,
+.groupByButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.statusButton:disabled:hover,
+.actionButton:disabled:hover,
+.groupByButton:disabled:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: none !important;
+}
+
+.actionButton {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.actionButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.boardTaskMeta {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.boardTaskButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.tinyButton {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: none;
+  background: #7f1d1d;
+  color: white;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.miniStatusBadge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.emptyBoardCard {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.75;
+  text-align: center;
+}
+
+.taskRowWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rowArrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+  cursor: pointer;
+}
+
+/* Calendar Styles */
+.calendarContainer {
+  background: rgba(40, 20, 49, 0.596);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.calendarTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #f9e1b6;
+}
+
+.calendarNavButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5ecec;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendarNavButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.calendarDayHeader {
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: rgba(40, 20, 49, 0.596);
+}
+
+.calendarDay {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 0.9rem;
+  color: rgba(244, 205, 153, 0.6);
+}
+
+.calendarDayActive {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.calendarDayActive:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.calendarDayToday {
+  background: rgba(179, 57, 57, 0.3);
+  color: #f5ecec;
+}
+
+.calendarDaySelected {
+  background: #b33939;
+  color: white;
+}
+
+.calendarDayHasData {
+  color: #f5ecec;
+}
+
+.calendarDayEditingTaskCompletion {
+  background: #2d5a2d !important;
+  color: #c8e6c8 !important;
+  border: 2px solid #4a7c4a;
+}
+
+.calendarDayIndicator {
+  position: absolute;
+  bottom: 6px;
+  min-width: 1.5rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  background: #b33939;
+}
+
+.calendarDayEmpty {
+  background: transparent;
+}
+
+/* History View Styles */
+.historyViewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.historyViewTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #f5ecec;
+}
+
+.exitHistoryButton {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #5c2a2a;
+  color: #f5ecec;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.exitHistoryButton:hover {
+  background: #7f1d1d;
+}
+
+/* Icon Search Styles */
+.iconSearchContainer {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.iconSearchInput {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5ecec;
+  font-size: 1rem;
+  outline: none;
+}
+
+.iconSearchInput::placeholder {
+  color: rgba(245, 236, 236, 0.5);
+}
+
+.iconSearchInput:focus {
+  border-color: #b33939;
+  box-shadow: 0 0 0 2px rgba(179, 57, 57, 0.2);
+}
+
+.iconResultsContainer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  z-index: 1000;
+  margin-top: 0.25rem;
+}
+
+.iconResultItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.iconResultItem:last-child {
+  border-bottom: none;
+}
+
+.iconResultItem:hover {
+  background: rgba(179, 57, 57, 0.1);
+}
+
+.iconResultEmoji {
+  font-size: 1.5rem;
+  width: 24px;
+  text-align: center;
+}
+
+.iconResultText {
+  flex: 1;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.iconResultKeywords {
+  color: rgba(51, 51, 51, 0.6);
+  font-size: 0.8rem;
+}
+
+.selectedIconDisplay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.selectedIconEmoji {
+  font-size: 1.5rem;
+}
+
+.selectedIconText {
+  color: #f5ecec;
+  font-size: 0.9rem;
+}
+
+/* Calendar Tooltip Styles */
+.calendarTooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  z-index: 1000;
+  min-width: 250px;
+  max-width: 350px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  margin-top: 0.5rem;
+}
+
+.calendarTooltipHeader {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.calendarTooltipTasks {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.calendarTooltipTask {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.calendarTooltipTask:last-child {
+  border-bottom: none;
+}
+
+.calendarTooltipIcon {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+}
+
+.calendarTooltipTitle {
+  flex: 1;
+  color: #333;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+/* Calendar Hover Display Styles */
+.calendarHoverDisplay {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.calendarHoverPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(245, 236, 236, 0.6);
+  text-align: center;
+}
+
+.calendarHoverIcon {
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+.calendarHoverText {
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.calendarHoverHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calendarHoverTitle {
+  color: #f5ecec;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.calendarHoverTasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calendarHoverTask {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calendarHoverTaskIcon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.calendarHoverTaskTitle {
+  flex: 1;
+  color: #f5ecec;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* Date Field Styles */
+.dateField {
+  margin-bottom: 1rem;
+}
+
+.dateLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #f5ecec;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dateField input[type="date"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5ecec;
+  font-size: 1rem;
+  outline: none;
+}
+
+.dateField input[type="date"]:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.2);
+}
+
+.dateField input[type="date"]::-webkit-calendar-picker-indicator {
+  color: #fb923c;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.dateField input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
