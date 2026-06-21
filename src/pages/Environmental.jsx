@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
-import environmentalData from "../data/environmentalData";
 import "../styles/Environmental.css";
 import EnvironmentalForm from "../components/environmental/EnvironmentalForm";
 import EnvironmentalBoard from "../components/environmental/EnvironmentalBoard";
 import TaskCalendar from "../components/environmental/TaskCalendar";
 import CalendarHoverDisplay from "../components/environmental/CalendarHoverDisplay";
-
-const STORAGE_KEY = "environmentalTasks";
-const DAILY_SNAPSHOTS_KEY = "environmentalDailySnapshots";
+import { api } from "../api";
 
 export default function EnvironmentalPage() {
   const normalizeDateString = (value) => (value ? value.split("T")[0] : null);
@@ -21,33 +18,38 @@ export default function EnvironmentalPage() {
     return normalizeDateString(dates) ? [normalizeDateString(dates)] : [];
   };
 
-  const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const initialTasks = saved ? JSON.parse(saved) : environmentalData;
-    return initialTasks.map((task) => ({
-      ...task,
-      completionDates: normalizeCompletionDates(task.completionDates || task.dateCompleted),
-    }));
-  });
+  const [tasks, setTasks] = useState([])
+  const [dailySnapshots, setDailySnapshots] = useState({})
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadingError, setLoadingError] = useState(null)
 
-  const [dailySnapshots] = useState(() => {
-    const saved = localStorage.getItem(DAILY_SNAPSHOTS_KEY);
-    if (!saved) return {};
-    const parsed = JSON.parse(saved);
-    const normalizedSnapshots = {};
+  const mapApiTask = (task) => ({
+    ...task,
+    assignedTo: task.assigned_to_name || task.assignedTo || "",
+    completionDates: task.completions?.map((completion) => completion.completion_date) || [],
+    supplies: Array.isArray(task.supplies) ? task.supplies.map((s) => (typeof s === "object" ? s.text : s)) : [],
+    directions: Array.isArray(task.directions)
+      ? task.directions.map((direction) =>
+          typeof direction === "object" ? { text: direction.text, completed: false } : { text: direction, completed: false }
+        )
+      : [],
+  })
 
-    Object.keys(parsed).forEach((snapshotDate) => {
-      normalizedSnapshots[snapshotDate] = {
-        ...parsed[snapshotDate],
-        tasks: parsed[snapshotDate].tasks?.map((task) => ({
-          ...task,
-          completionDates: normalizeCompletionDates(task.completionDates || task.dateCompleted),
-        })) ?? [],
-      };
-    });
+  useEffect(() => {
+    const loadTasks = async () => {
+      try {
+        setIsLoading(true)
+        const fetchedTasks = await api.getTasks({ area: "Environmental" })
+        setTasks(fetchedTasks.map(mapApiTask))
+      } catch (error) {
+        setLoadingError(error.message)
+      } finally {
+        setIsLoading(false)
+      }
+    }
 
-    return normalizedSnapshots;
-  });
+    loadTasks()
+  }, [])
 
   const [viewingHistory, setViewingHistory] = useState(false);
   const [selectedHistoryDate, setSelectedHistoryDate] = useState(null);
@@ -91,17 +93,13 @@ export default function EnvironmentalPage() {
     status: "not started",
   });
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks]);
-
   const loadHistoricalData = (date) => {
-    const snapshot = dailySnapshots[date];
+    const snapshot = dailySnapshots[date]
     if (snapshot) {
-      setSelectedHistoryDate(date);
-      setViewingHistory(true);
+      setSelectedHistoryDate(date)
+      setViewingHistory(true)
     }
-  };
+  }
 
   const exitHistoryView = () => {
     setViewingHistory(false);
@@ -199,17 +197,18 @@ export default function EnvironmentalPage() {
     }));
   };
 
-  const addTask = (e) => {
-    e.preventDefault();
+  const addTask = async (e) => {
+    e.preventDefault()
 
     if (!formData.title.trim() || !formData.room.trim() || !formData.assignedTo.trim()) {
-      return;
+      return
     }
 
     const taskData = {
       title: formData.title.trim(),
       room: formData.room.trim(),
       assignedTo: formData.assignedTo.trim(),
+      area_id: 1, // Environmental area id from seed data
       frequency: formData.frequency,
       supplies: formData.supplies
         ? formData.supplies
@@ -222,38 +221,36 @@ export default function EnvironmentalPage() {
       duration: formData.duration.trim(),
       icon: formData.icon.trim(),
       completionDates: (() => {
-        const today = getLocalDateString();
-        const currentDates = formData.completionDates ? [...formData.completionDates] : [];
-        
+        const today = getLocalDateString()
+        const currentDates = formData.completionDates ? [...formData.completionDates] : []
+
         if (formData.markedCompleteToday && !currentDates.includes(today)) {
-          currentDates.push(today);
+          currentDates.push(today)
         } else if (!formData.markedCompleteToday && currentDates.includes(today)) {
-          return currentDates.filter(date => date !== today);
+          return currentDates.filter((date) => date !== today)
         }
-        
-        return currentDates.filter(Boolean);
+
+        return currentDates.filter(Boolean)
       })(),
       status: formData.status,
-    };
+    }
 
-    if (editingTaskId) {
-      setTasks((prev) =>
-        prev.map((task) =>
-          task.id === editingTaskId
-            ? {
-                ...task,
-                ...taskData,
-              }
-            : task
+    try {
+      let savedTask
+      if (editingTaskId) {
+        savedTask = await api.updateTask(editingTaskId, taskData)
+        setTasks((prev) =>
+          prev.map((task) => (task.id === editingTaskId ? {
+            ...mapApiTask(savedTask),
+          } : task))
         )
-      );
-    } else {
-      const newTask = {
-        id: Date.now(),
-        ...taskData,
-      };
-
-      setTasks((prev) => [newTask, ...prev]);
+      } else {
+        savedTask = await api.createTask(taskData)
+        setTasks((prev) => [mapApiTask(savedTask), ...prev])
+      }
+    } catch (error) {
+      console.error(error)
+      setLoadingError(error.message)
     }
 
     setFormData({
@@ -269,72 +266,89 @@ export default function EnvironmentalPage() {
       completionDates: [],
       markedCompleteToday: false,
       status: "not started",
-    });
+    })
 
-    setEditingTaskId(null);
-    setShowForm(false);
-  };
+    setEditingTaskId(null)
+    setShowForm(false)
+  }
 
-  const updateStatus = (id, newStatus) => {
-    setTasks((prev) =>
-      prev.map((task) => {
-        if (task.id !== id) return task;
+  const updateStatus = async (id, newStatus) => {
+    const today = getLocalDateString()
+    const task = tasks.find((taskItem) => taskItem.id === id)
+    if (!task) return
 
-        const today = getLocalDateString();
-        let updatedCompletionDates = [...(task.completionDates || [])];
+    const updatedCompletionDates = newStatus === "completed"
+      ? Array.from(new Set([...(task.completionDates || []), today]))
+      : (task.completionDates || []).filter((date) => date !== today)
 
-        if (newStatus === "completed") {
-          // Add today's date if not already present
-          if (!updatedCompletionDates.includes(today)) {
-            updatedCompletionDates.push(today);
-          }
-        } else {
-          // Remove today's date when status changes away from completed
-          updatedCompletionDates = updatedCompletionDates.filter(date => date !== today);
-        }
-
-        return {
-          ...task,
-          status: newStatus,
-          completionDates: updatedCompletionDates,
-        };
+    try {
+      const savedTask = await api.updateTask(id, {
+        ...task,
+        assignedTo: task.assignedTo,
+        completionDates: updatedCompletionDates,
+        status: newStatus,
       })
-    );
-  };
 
-  const addCompletionDate = (taskId, date) => {
-    setTasks((prev) =>
-      prev.map((task) => {
-        if (task.id !== taskId) return task;
-        const normalizedDate = normalizeDateString(date);
-        const updatedDates = [...(task.completionDates || [])];
-        if (!updatedDates.includes(normalizedDate)) {
-          updatedDates.push(normalizedDate);
-        }
-        return {
-          ...task,
-          completionDates: updatedDates,
-        };
+      setTasks((prev) =>
+        prev.map((taskItem) =>
+          taskItem.id === id ? mapApiTask(savedTask) : taskItem
+        )
+      )
+    } catch (error) {
+      console.error(error)
+      setLoadingError(error.message)
+    }
+  }
+
+  const addCompletionDate = async (taskId, date) => {
+    const task = tasks.find((taskItem) => taskItem.id === taskId)
+    if (!task) return
+
+    const normalizedDate = normalizeDateString(date)
+    const updatedDates = Array.from(new Set([...(task.completionDates || []), normalizedDate]))
+
+    try {
+      const savedTask = await api.updateTask(taskId, {
+        ...task,
+        assignedTo: task.assignedTo,
+        completionDates: updatedDates,
       })
-    );
-  };
+      setTasks((prev) => prev.map((taskItem) => (taskItem.id === taskId ? mapApiTask(savedTask) : taskItem)))
+    } catch (error) {
+      console.error(error)
+      setLoadingError(error.message)
+    }
+  }
 
-  const removeCompletionDate = (taskId, date) => {
-    setTasks((prev) =>
-      prev.map((task) => {
-        if (task.id !== taskId) return task;
-        const normalizedDate = normalizeDateString(date);
-        return {
-          ...task,
-          completionDates: (task.completionDates || []).filter(d => d !== normalizedDate),
-        };
+  const removeCompletionDate = async (taskId, date) => {
+    const task = tasks.find((taskItem) => taskItem.id === taskId)
+    if (!task) return
+
+    const normalizedDate = normalizeDateString(date)
+    const updatedDates = (task.completionDates || []).filter((d) => d !== normalizedDate)
+
+    try {
+      const savedTask = await api.updateTask(taskId, {
+        ...task,
+        assignedTo: task.assignedTo,
+        completionDates: updatedDates,
       })
-    );
-  };
+      setTasks((prev) => prev.map((taskItem) => (taskItem.id === taskId ? mapApiTask(savedTask) : taskItem)))
+    } catch (error) {
+      console.error(error)
+      setLoadingError(error.message)
+    }
+  }
 
-  const deleteTask = (id) => {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
+  const deleteTask = async (id) => {
+    try {
+      await api.deleteTask(id)
+      setTasks((prev) => prev.filter((task) => task.id !== id))
+    } catch (error) {
+      console.error(error)
+      setLoadingError(error.message)
+    }
+  }
 
   const editTask = (task) => {
     const normalizedDirections = (task.directions || []).map((direction) => {
