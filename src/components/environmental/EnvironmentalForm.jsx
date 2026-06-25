@@ -252,16 +252,14 @@ export default function EnvironmentalForm({
               </select>
 
               <div className="dateField">
-                <label className="dateFieldLabel">
-                  <input
-                    type="checkbox"
-                    name="markedCompleteToday"
-                    checked={formData.markedCompleteToday || false}
-                    onChange={handleFormChange}
-                    className="checkboxInput"
-                  />
-                  Mark as complete today
-                </label>
+                <label className="dateFieldLabel">Date</label>
+                <input
+                  type="date"
+                  name="selectedDate"
+                  value={formData.selectedDate || ""}
+                  onChange={handleFormChange}
+                  className="input"
+                />
               </div>
 
               <select

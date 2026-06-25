@@ -25,6 +25,52 @@ export default function EnvironmentalTaskCard({ task, updateStatus, editTask, de
     return new Date(year, month - 1, day);
   };
 
+  const getLastCompletedDate = () => {
+    const completionDates = task.completionDates || [];
+    if (completionDates.length === 0) return "Never";
+    
+    const mostRecentDate = completionDates.sort().reverse()[0];
+    const completedDate = parseLocalDate(mostRecentDate);
+    if (!completedDate) return "Never";
+    
+    return completedDate.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  };
+
+  const getNextDueDate = () => {
+    const completionDates = task.completionDates || [];
+    if (completionDates.length === 0) return "--";
+    
+    const frequency = task.frequency?.toLowerCase() || "";
+    if (frequency === "one time") return "";
+    
+    const mostRecentDate = completionDates.sort().reverse()[0];
+    const completedDate = parseLocalDate(mostRecentDate);
+    if (!completedDate) return "--";
+    
+    let nextDueDate = new Date(completedDate);
+    
+    switch (frequency) {
+      case "daily":
+      case "2x daily":
+        nextDueDate.setDate(nextDueDate.getDate() + 1);
+        break;
+      case "weekly":
+        nextDueDate.setDate(nextDueDate.getDate() + 7);
+        break;
+      case "3x weekly":
+        nextDueDate.setDate(nextDueDate.getDate() + 3);
+        break;
+      case "monthly":
+      case "2x monthly":
+        nextDueDate.setMonth(nextDueDate.getMonth() + 1);
+        break;
+      default:
+        return "--";
+    }
+    
+    return nextDueDate.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  };
+
   const getDaysSinceCompleted = () => {
     const completionDates = task.completionDates || [];
     if (completionDates.length === 0) return null;
@@ -79,66 +125,52 @@ export default function EnvironmentalTaskCard({ task, updateStatus, editTask, de
       </div>
 
       <div className="boardTaskMeta">
-        Last: {
-          (task.completionDates || []).length > 0
-          ? (() => {
-              const mostRecentDate = (task.completionDates || []).sort().reverse()[0];
-              return parseLocalDate(mostRecentDate).toLocaleDateString();
-            })()
-          : "not yet"
-        }
+        {isHistoryView ? (
+          <>
+            Status: {task.status || "not started"}
+          </>
+        ) : (
+          <>
+            <div className="metaLine">📍 Last: {getLastCompletedDate()}</div>
+            <div className="metaLine">📅 Next: {getNextDueDate()}</div>
+            <div className="metaLine">👤 {task.assignedTo}</div>
+          </>
+        )}
       </div>
 
       <div className="boardTaskButtons">
         <button
-          onClick={() =>
-            !isHistoryView && updateStatus(
-              task.id,
-              "not started"
-            )
-          }
-          className={`statusButton ${isHistoryView ? "disabled" : ""}`}
+          onClick={() => updateStatus(task.id, "not started")}
+          className="statusButton"
           title="Not Started"
-          disabled={isHistoryView}
+          disabled={false}
         >
           ⭕
         </button>
 
         <button
-          onClick={() =>
-            !isHistoryView && updateStatus(
-              task.id,
-              "in progress"
-            )
-          }
-          className={`statusButton ${isHistoryView ? "disabled" : ""}`}
+          onClick={() => updateStatus(task.id, "in progress")}
+          className="statusButton"
           title="In Progress"
-          disabled={isHistoryView}
+          disabled={false}
         >
           🔄
         </button>
 
         <button
-          onClick={() =>
-            !isHistoryView && updateStatus(
-              task.id,
-              "completed"
-            )
-          }
-          className={`statusButton ${isHistoryView ? "disabled" : ""}`}
+          onClick={() => updateStatus(task.id, "completed")}
+          className="statusButton"
           title="Completed"
-          disabled={isHistoryView}
+          disabled={false}
         >
           ✅
         </button>
 
         <button
-          onClick={() =>
-            !isHistoryView && editTask(task)
-          }
-          className={`actionButton ${isHistoryView ? "disabled" : ""}`}
+          onClick={() => editTask(task)}
+          className="actionButton"
           title="Edit"
-          disabled={isHistoryView}
+          disabled={false}
         >
           ✏️
         </button>

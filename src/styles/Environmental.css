@@ -382,6 +382,14 @@
   margin-bottom: 0.75rem;
 }
 
+.metaLine {
+  line-height: 1.4;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .boardTaskButtons {
   display: flex;
   gap: 0.3rem;

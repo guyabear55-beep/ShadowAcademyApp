@@ -1,19 +1,11 @@
 import React, { useState } from "react";
 
-export default function TaskCalendar({ dailySnapshots, onDateSelect, selectedDate, tasks = [], onHover, onLeave, editingTaskId }) {
+export default function TaskCalendar({ calendarHistory = {}, onDateSelect, selectedDate, tasks = [], onHover, onLeave, editingTaskId }) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
   const getCompletedTasksForDate = (dateString) => {
-    // First check daily snapshots
-    const snapshot = dailySnapshots[dateString];
-    if (snapshot && snapshot.tasks) {
-      return snapshot.tasks.filter(task => task.status === 'completed');
-    }
-
-    // Then check current tasks for completion dates
-    return tasks.filter(task => 
-      (task.completionDates || []).includes(dateString) && task.status === 'completed'
-    );
+    const historyForDate = calendarHistory[dateString]?.tasks || [];
+    return historyForDate.filter((entry) => entry.status === 'completed');
   };
 
   const getDaysInMonth = (date) => {
@@ -36,14 +28,10 @@ export default function TaskCalendar({ dailySnapshots, onDateSelect, selectedDat
       const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       const completedTasks = getCompletedTasksForDate(dateString);
       const completedCount = completedTasks.length;
-      const hasData = completedCount > 0 || Boolean(dailySnapshots[dateString]);
+      const hasData = completedCount > 0 || Boolean(calendarHistory[dateString]);
       
       // Check if this date is a completion date for the editing task
-      const isEditingTaskCompletion = editingTaskId && tasks.some(task =>
-        task.id === editingTaskId && 
-        (task.completionDates || []).includes(dateString) &&
-        task.status === 'completed'
-      );
+      const isEditingTaskCompletion = editingTaskId && completedTasks.some(entry => entry.task_id === editingTaskId);
       
       days.push({
         day,
@@ -65,7 +53,19 @@ export default function TaskCalendar({ dailySnapshots, onDateSelect, selectedDat
   const handleMouseEnter = (dayInfo) => {
     if (dayInfo?.hasData && onHover) {
       const completedTasks = getCompletedTasksForDate(dayInfo.date);
-      onHover(dayInfo.date, completedTasks);
+      const hoveredTasks = completedTasks.map((entry) => {
+        const taskTemplate = tasks.find(
+          (task) => task.task_id === entry.task_id || task.id === entry.task_id
+        );
+        return {
+          ...entry,
+          title: taskTemplate?.title || taskTemplate?.task_name || entry.title,
+          roomName: taskTemplate?.room || taskTemplate?.room_id || "",
+          assignedTo: taskTemplate?.assignedTo || taskTemplate?.assigned_to || "",
+          completedBy: entry.completedBy || taskTemplate?.assignedTo || taskTemplate?.assigned_to || "",
+        };
+      });
+      onHover(dayInfo.date, hoveredTasks);
     }
   };
 
@@ -111,12 +111,13 @@ export default function TaskCalendar({ dailySnapshots, onDateSelect, selectedDat
         {days.map((dayInfo, index) => (
           <div
             key={index}
+            data-date={dayInfo?.date || ''}
             className={`calendarDay ${dayInfo ? 'calendarDayActive' : 'calendarDayEmpty'} ${
               dayInfo?.isToday ? 'calendarDayToday' : ''
             } ${dayInfo?.isSelected ? 'calendarDaySelected' : ''} ${
               dayInfo?.hasData ? 'calendarDayHasData' : ''
             } ${dayInfo?.isEditingTaskCompletion ? 'calendarDayEditingTaskCompletion' : ''}`}
-            onClick={() => dayInfo?.hasData && onDateSelect(dayInfo.date)}
+            onClick={() => dayInfo?.date && onDateSelect(dayInfo.date)}
             onMouseEnter={() => handleMouseEnter(dayInfo)}
             onMouseLeave={handleMouseLeave}
           >

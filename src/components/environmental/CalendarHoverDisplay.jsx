@@ -24,7 +24,11 @@ export default function CalendarHoverDisplay({ hoveredTasks, hoveredDate }) {
         {hoveredTasks.map((task, index) => (
           <div key={index} className="calendarHoverTask">
             <span className="calendarHoverTaskIcon">{task.icon || '✅'}</span>
-            <span className="calendarHoverTaskTitle">{task.title}</span>
+            <div className="calendarHoverTaskDetails">
+              <div className="calendarHoverTaskTitle">{task.title}</div>
+              <div className="calendarHoverTaskMeta">Room: {task.roomName || 'Unknown'}</div>
+              <div className="calendarHoverTaskMeta">Completed by: {task.completedBy || task.assignedTo || 'Unknown'}</div>
+            </div>
           </div>
         ))}
       </div>
